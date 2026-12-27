@@ -1,6 +1,0 @@
-@import "tailwindcss";
-@theme{--color-navy:#142B45;--color-royal:#356AE6;--color-accent:#FF8A4C;--font-sans:Manrope,system-ui,sans-serif}
-body{background:#F8FAFC;color:#172B4D}
-@utility card{background:#fff;border:1px solid #E8EDF3;border-radius:16px;padding:1.25rem}
-@utility field{width:100%;border:1px solid #E8EDF3;border-radius:12px;padding:.7rem;background:#fff}
-@utility btn{background:var(--color-royal);color:#fff;font-weight:600;border-radius:12px;padding:.7rem 1.2rem;cursor:pointer;&:disabled{opacity:.4;cursor:not-allowed}}
