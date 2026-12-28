@@ -20,7 +20,11 @@
     overflow-x: clip;
   }
 
-  /* Better focus visibility for keyboard navigation */
+  /* Prevent iOS auto-zoom on input focus */
+  input, select, textarea {
+    font-size: 16px;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-royal);
     outline-offset: 2px;

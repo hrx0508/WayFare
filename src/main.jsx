@@ -9,14 +9,14 @@ import Trips from './pages/Trips'
 import { Offers, Login, Profile, Contact } from './pages/More'
 import Confirm from './pages/Confirm'
 import './index.css'
-import { credits } from './data/photos'
+import { credits, fallbackPhoto } from './data/photos'
 
 document.addEventListener(
   'error',
   e => {
     const t = e.target
-    if (t.tagName === 'IMG' && !t.src.endsWith('/img/bus0.png')) {
-      t.src = '/img/bus0.png'
+    if (t.tagName === 'IMG' && !t.src.endsWith(fallbackPhoto)) {
+      t.src = fallbackPhoto
     }
   },
   true
@@ -28,18 +28,18 @@ function Account() {
     return (
       <Link
         to="/profile"
-        className="inline-flex items-center gap-2 rounded-full border-2 border-slate-200 bg-white py-1.5 pl-1.5 pr-4 text-sm font-extrabold text-slate-800 shadow-sm transition hover:border-royal hover:text-royal active:scale-95"
+        className="inline-flex items-center gap-2 rounded-full border-2 border-slate-200 bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-extrabold text-slate-800 shadow-sm transition hover:border-royal hover:text-royal active:scale-95"
       >
         <span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-xs font-black text-white">
           {u.name[0].toUpperCase()}
         </span>
-        <span>{u.name}</span>
+        <span className="max-w-[90px] truncate sm:max-w-none">{u.name}</span>
       </Link>
     )
   }
   return (
     <Link
-      className="btn !rounded-xl !px-5 !py-2.5 text-sm font-extrabold shadow-sm"
+      className="btn !rounded-xl !px-4 !py-2 text-sm font-extrabold shadow-sm sm:!px-5 sm:!py-2.5"
       to="/login"
     >
       Login / Sign up
@@ -79,18 +79,19 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       {/* Sticky Frosted-Glass Navbar */}
       <nav className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 md:gap-5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
           <Link
             to="/"
-            className="mr-auto inline-flex items-center gap-2 text-2xl font-black tracking-tight text-navy"
+            className="inline-flex shrink-0 items-center gap-2 text-xl font-black tracking-tight text-navy sm:text-2xl"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-orange-50 text-xl text-accent shadow-sm">
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-orange-50 text-lg text-accent shadow-sm sm:h-9 sm:w-9 sm:text-xl">
               🚍
             </span>
             <span>Wayfare</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+          {/* Desktop Nav Links */}
+          <div className="hidden items-center gap-1 md:flex">
             {navLinks.map(([to, t]) => (
               <NavLink
                 key={to}
@@ -109,7 +110,29 @@ createRoot(document.getElementById('root')).render(
             ))}
           </div>
 
-          <Account />
+          <div className="shrink-0">
+            <Account />
+          </div>
+        </div>
+
+        {/* Mobile Nav Strip */}
+        <div className="flex gap-1 overflow-x-auto border-t border-slate-100 px-3 py-2 md:hidden">
+          {navLinks.map(([to, t]) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              className={({ isActive }) =>
+                `shrink-0 rounded-lg px-3 py-1.5 text-sm font-bold transition ${
+                  isActive
+                    ? 'bg-blue-50 text-royal'
+                    : 'text-slate-600 hover:bg-slate-100'
+                }`
+              }
+            >
+              {t}
+            </NavLink>
+          ))}
         </div>
       </nav>
 
@@ -132,12 +155,24 @@ createRoot(document.getElementById('root')).render(
       {/* Footer */}
       <footer className="mt-10 border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl space-y-3 px-4 py-8 text-center">
-          <p className="text-lg font-black text-navy">
-            🚍 Wayfare
-          </p>
+          <p className="text-lg font-black text-navy">🚍 Wayfare</p>
           <p className="text-sm font-medium text-slate-600">
             Every journey begins with us.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-2 text-xs font-medium text-slate-500">
+            <span>Bus photos:</span>
+            {credits.map(([n, u]) => (
+              <a
+                key={u}
+                href={u}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-royal underline decoration-blue-200 underline-offset-2 transition hover:decoration-royal"
+              >
+                {n}
+              </a>
+            ))}
+          </div>
         </div>
       </footer>
     </BrowserRouter>

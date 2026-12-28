@@ -120,11 +120,11 @@ export default function Booking() {
         .filter(Boolean)
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12">
+    <div className="mx-auto max-w-6xl space-y-5 pb-12 sm:space-y-6">
       {/* Interactive Progress Stepper */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white px-4 py-5 shadow-sm">
+      <div className="rounded-2xl border border-slate-200/80 bg-white px-3 py-4 shadow-sm sm:px-4 sm:py-5">
         <ol className="relative mx-auto flex max-w-2xl items-center justify-between">
-          <div className="absolute left-8 right-8 top-5 h-1.5 rounded-full bg-slate-100">
+          <div className="absolute left-8 right-8 top-4 h-1.5 rounded-full bg-slate-100 sm:top-5">
             <div
               className="h-full rounded-full bg-royal transition-all duration-500 ease-out"
               style={{ width: `${((step - 1) / (steps.length - 1)) * 100}%` }}
@@ -136,10 +136,10 @@ export default function Booking() {
             return (
               <li
                 key={t}
-                className="relative z-10 flex flex-col items-center gap-2 text-center"
+                className="relative z-10 flex flex-col items-center gap-1.5 text-center sm:gap-2"
               >
                 <span
-                  className={`grid h-10 w-10 place-items-center rounded-full text-base font-extrabold transition-all duration-300 ${
+                  className={`grid h-8 w-8 place-items-center rounded-full text-sm font-extrabold transition-all duration-300 sm:h-10 sm:w-10 sm:text-base ${
                     done
                       ? 'bg-emerald-500 text-white shadow-sm'
                       : current
@@ -150,7 +150,7 @@ export default function Booking() {
                   {done ? '✓' : i + 1}
                 </span>
                 <span
-                  className={`text-sm font-bold sm:text-base ${
+                  className={`text-xs font-bold sm:text-base ${
                     current
                       ? 'text-slate-900'
                       : done
@@ -259,10 +259,10 @@ export default function Booking() {
           </div>
 
           {/* Center: Interactive Bus Deck & Seat Layout */}
-          <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <h1 className="text-2xl font-black text-slate-900">
+                <h1 className="text-xl font-black text-slate-900 sm:text-2xl">
                   Choose Your Seats
                 </h1>
                 <p className="text-sm font-medium text-slate-600">
@@ -274,27 +274,25 @@ export default function Booking() {
               </span>
             </div>
 
-            {/* Legend */}
-            <ul className="mb-5 flex flex-wrap justify-center gap-4 text-sm font-semibold text-slate-700">
+            <ul className="mb-5 flex flex-wrap justify-center gap-3 text-xs font-semibold text-slate-700 sm:gap-4 sm:text-sm">
               {[
                 ['bg-white border-2 border-slate-300', 'Available'],
                 ['bg-royal border-2 border-royal shadow-sm', 'Selected'],
                 ['bg-slate-200 border-2 border-slate-200', 'Booked'],
                 ['bg-pink-100 border-2 border-pink-300', 'Female only'],
               ].map(([c, t]) => (
-                <li key={t} className="flex items-center gap-2">
+                <li key={t} className="flex items-center gap-1.5 sm:gap-2">
                   <span className={`h-4 w-4 rounded-md ${c}`} />
                   {t}
                 </li>
               ))}
             </ul>
 
-            {/* Decks */}
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
               {decks.map(([title, seats]) => (
                 <div
                   key={title}
-                  className="rounded-3xl border-2 border-slate-200 bg-slate-50/70 p-4 shadow-inner"
+                  className="w-full max-w-xs overflow-x-auto rounded-3xl border-2 border-slate-200 bg-slate-50/70 p-3 shadow-inner sm:w-auto sm:max-w-none sm:p-4"
                 >
                   <div className="mb-3 flex items-center justify-between border-b border-dashed border-slate-300 pb-2">
                     <span className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
@@ -308,7 +306,7 @@ export default function Booking() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-[1.2rem_repeat(2,2.75rem)_0.9rem_repeat(2,2.75rem)] items-center gap-2">
+                  <div className="mx-auto grid min-w-[230px] grid-cols-[1rem_repeat(2,minmax(2.25rem,2.75rem))_0.6rem_repeat(2,minmax(2.25rem,2.75rem))] items-center gap-1.5 sm:gap-2">
                     {seats.map((v, i) => {
                       const row = Math.floor(i / 4) + 1
                       const isTaken = taken.includes(v)
@@ -335,7 +333,7 @@ export default function Booking() {
                             gridColumnStart: [2, 3, 5, 6][i % 4],
                             gridRow: row,
                           }}
-                          className={`group relative flex flex-col items-center justify-between rounded-lg border-2 text-sm font-extrabold transition-all duration-200 ${
+                          className={`group relative flex flex-col items-center justify-between rounded-lg border-2 text-xs font-extrabold transition-all duration-200 sm:text-sm ${
                             sleeper ? 'h-16 py-1.5' : 'h-11 py-1'
                           } ${
                             isTaken
@@ -372,8 +370,8 @@ export default function Booking() {
             </div>
           </section>
 
-          {/* Right: Sticky Selection Card */}
-          <aside className="sticky bottom-2 space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-lg lg:top-20 lg:shadow-sm">
+          {/* Right: Selection Card — sticky only on desktop */}
+          <aside className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm lg:sticky lg:top-20">
             <h2 className="border-b border-slate-100 pb-2.5 text-lg font-black text-slate-900">
               Your Selection
             </h2>
@@ -440,10 +438,10 @@ export default function Booking() {
             {step === 2 ? (
               <form id="details" onSubmit={next} className="space-y-4">
                 <div>
-                  <h1 className="text-3xl font-black text-slate-900">
+                  <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">
                     Passenger Details
                   </h1>
-                  <p className="mt-1 text-base font-medium text-slate-600">
+                  <p className="mt-1 text-sm font-medium text-slate-600 sm:text-base">
                     Enter the name as it appears on your ID for each selected seat.
                   </p>
                 </div>
@@ -451,9 +449,9 @@ export default function Booking() {
                 {sel.map((v, i) => (
                   <fieldset
                     key={v}
-                    className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition focus-within:border-royal/50 focus-within:shadow-md"
+                    className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition focus-within:border-royal/50 focus-within:shadow-md sm:p-5"
                   >
-                    <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                       <p className="text-base font-extrabold text-slate-900">
                         Passenger {i + 1}
                       </p>
@@ -510,7 +508,7 @@ export default function Booking() {
                   + Add / Change Seats
                 </button>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
                   <p className="mb-3 text-base font-extrabold text-slate-900">
                     Contact Information
                   </p>
@@ -533,9 +531,9 @@ export default function Booking() {
                 </div>
               </form>
             ) : (
-              <section className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+              <section className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
                 <div>
-                  <h1 className="text-3xl font-black text-slate-900">
+                  <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">
                     Choose Payment Method
                   </h1>
                 </div>
@@ -549,7 +547,7 @@ export default function Booking() {
                   ].map(([icon, title, desc], i) => (
                     <label
                       key={title}
-                      className="flex cursor-pointer items-center gap-4 rounded-xl border-2 border-slate-200 p-4 transition hover:border-slate-300 hover:bg-slate-50 has-[:checked]:border-royal has-[:checked]:bg-blue-50/60 has-[:checked]:ring-2 has-[:checked]:ring-blue-100"
+                      className="flex cursor-pointer items-center gap-3.5 rounded-xl border-2 border-slate-200 p-3.5 transition hover:border-slate-300 hover:bg-slate-50 has-[:checked]:border-royal has-[:checked]:bg-blue-50/60 has-[:checked]:ring-2 has-[:checked]:ring-blue-100 sm:gap-4 sm:p-4"
                     >
                       <input
                         type="radio"
@@ -557,7 +555,7 @@ export default function Booking() {
                         defaultChecked={!i}
                         className="h-5 w-5 accent-royal"
                       />
-                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-xl shadow-sm ring-1 ring-slate-100">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-xl shadow-sm ring-1 ring-slate-100 sm:h-11 sm:w-11">
                         {icon}
                       </span>
                       <div className="flex-1">
@@ -657,8 +655,8 @@ export default function Booking() {
             </aside>
           </div>
 
-          {/* Bottom Navigation — outside the grid so the sticky card cannot overlap it */}
-          <div className="flex items-center justify-between border-t border-slate-200 pt-5">
+          {/* Bottom Navigation — outside the grid so sticky summary cannot overlap it */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
             <button
               className="rounded-xl px-5 py-2.5 text-base font-bold text-royal transition hover:bg-blue-50 disabled:opacity-50"
               disabled={busy}
@@ -672,13 +670,13 @@ export default function Booking() {
             {step === 2 ? (
               <button
                 form="details"
-                className="btn !bg-accent rounded-xl px-7 py-3.5 text-base font-extrabold shadow-md transition hover:brightness-105 active:scale-[0.98]"
+                className="btn !bg-accent rounded-xl px-6 py-3.5 text-base font-extrabold shadow-md transition hover:brightness-105 active:scale-[0.98] sm:px-7"
               >
                 Continue to Payment →
               </button>
             ) : (
               <button
-                className="btn !bg-accent inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-base font-extrabold shadow-md transition hover:brightness-105 active:scale-[0.98] disabled:opacity-70"
+                className="btn !bg-accent inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-base font-extrabold shadow-md transition hover:brightness-105 active:scale-[0.98] disabled:opacity-70 sm:px-7"
                 disabled={busy}
                 onClick={pay}
               >

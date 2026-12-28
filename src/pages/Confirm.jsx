@@ -47,10 +47,10 @@ export default function Confirm() {
   const seats = b.passengers.map(p => p.seat.slice(1)).join(', ')
 
   return (
-    <div className="mx-auto my-6 max-w-2xl px-2 pb-12">
+    <div className="mx-auto my-4 max-w-2xl pb-12 sm:my-6">
       <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/60">
         {/* Top Hero Banner with Animated Checkmark */}
-        <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+        <div className="relative h-36 w-full overflow-hidden bg-slate-900 sm:h-44">
           <img
             src={photo(0)}
             alt="Journey banner"
@@ -69,21 +69,20 @@ export default function Confirm() {
         </div>
 
         {/* Success Badge & Heading */}
-        <div className="relative -mt-12 px-6 pb-8 text-center">
+        <div className="relative -mt-12 px-4 pb-6 text-center sm:px-6 sm:pb-8">
           <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-emerald-500 text-4xl font-black text-white shadow-lg ring-8 ring-emerald-50 transition-transform duration-300 hover:scale-105">
             ✓
           </div>
 
-          <h1 className="mt-5 text-4xl font-black tracking-tight text-slate-900">
+          <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:mt-5 sm:text-4xl">
             Booking Confirmed!
           </h1>
-          <p className="mt-2 text-base font-medium text-slate-600">
-            Your demo ticket has been booked successfully. Have a safe trip!
+          <p className="mt-2 text-sm font-medium text-slate-600 sm:text-base">
+            Your ticket has been booked successfully. Have a safe trip!
           </p>
 
           {/* Boarding-Pass Style Ticket Card */}
           <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 text-left">
-            {/* PNR / Date / Total Strip */}
             <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               <div className="p-4">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
@@ -121,15 +120,13 @@ export default function Confirm() {
               </div>
             </div>
 
-            {/* Perforated Ticket Divider */}
             <div className="relative flex items-center">
               <span className="-ml-3 h-6 w-6 rounded-full border-r border-slate-200 bg-white" />
               <div className="flex-1 border-t-2 border-dashed border-slate-200" />
               <span className="-mr-3 h-6 w-6 rounded-full border-l border-slate-200 bg-white" />
             </div>
 
-            {/* Trip & Passenger Details */}
-            <div className="space-y-4 bg-white p-5">
+            <div className="space-y-4 bg-white p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xl font-black text-slate-900">{b.operator}</p>
@@ -169,10 +166,10 @@ export default function Confirm() {
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          {/* Action Buttons — stacked full-width on mobile */}
+          <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
-              className="btn !bg-navy rounded-xl px-6 py-3 text-base font-extrabold shadow-md transition hover:brightness-110 active:scale-[0.98]"
+              className="btn !bg-navy rounded-xl px-6 py-3 text-center text-base font-extrabold shadow-md transition hover:brightness-110 active:scale-[0.98]"
               to="/bookings"
             >
               View My Bookings
@@ -180,12 +177,12 @@ export default function Confirm() {
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-6 py-3 text-base font-extrabold text-royal shadow-sm transition hover:border-royal hover:bg-blue-50 active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-6 py-3 text-base font-extrabold text-royal shadow-sm transition hover:border-royal hover:bg-blue-50 active:scale-[0.98]"
             >
               {downloaded ? '✓ Ticket Downloaded' : '⬇ Download Ticket'}
             </button>
             <Link
-              className="rounded-xl px-5 py-3 text-base font-bold text-slate-700 transition hover:bg-slate-100 hover:text-royal"
+              className="rounded-xl px-5 py-3 text-center text-base font-bold text-slate-700 transition hover:bg-slate-100 hover:text-royal"
               to="/"
             >
               Back to Home →

@@ -50,19 +50,18 @@ export default function Trips() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 pb-12">
-      {/* Header */}
+    <div className="mx-auto max-w-5xl space-y-5 pb-12 sm:space-y-6">
       <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-900">
+        <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
           My Bookings
         </h1>
-        <p className="mt-1 text-base font-medium text-slate-600">
+        <p className="mt-1 text-sm font-medium text-slate-600 sm:text-base">
           Manage your upcoming journeys, download tickets, or review past trips.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
+      <div className="flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm sm:gap-2">
         {['Upcoming', 'Completed', 'Cancelled'].map(t => {
           const count = list.filter(b => status(b) === t).length
           const active = t === tab
@@ -71,7 +70,7 @@ export default function Trips() {
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-base font-extrabold transition ${
+              className={`flex flex-1 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-extrabold transition sm:gap-2 sm:px-4 sm:text-base ${
                 active
                   ? 'bg-royal text-white shadow-sm'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
@@ -94,14 +93,14 @@ export default function Trips() {
 
       {/* Empty State */}
       {!cur && (
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-10 text-center shadow-sm">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-sm sm:p-10">
           <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-slate-100 text-3xl">
             🎫
           </div>
-          <h2 className="text-2xl font-black text-slate-900">
+          <h2 className="text-xl font-black text-slate-900 sm:text-2xl">
             No {tab.toLowerCase()} bookings
           </h2>
-          <p className="mt-1.5 text-base font-medium text-slate-600">
+          <p className="mt-1.5 text-sm font-medium text-slate-600 sm:text-base">
             Ready for your next trip? Search routes and book a seat in seconds.
           </p>
           <Link
@@ -122,15 +121,14 @@ export default function Trips() {
             <article
               key={b.id}
               onClick={() => setPick(b.id)}
-              className={`group cursor-pointer overflow-hidden rounded-3xl border-2 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-lg ${
+              className={`group cursor-pointer overflow-hidden rounded-3xl border-2 bg-white p-4 shadow-sm transition-all duration-300 hover:shadow-lg sm:p-5 ${
                 isSelected
                   ? 'border-royal ring-4 ring-blue-50'
                   : 'border-slate-200/80 hover:border-slate-300'
               }`}
             >
-              <div className="flex flex-wrap items-center gap-5">
-                {/* Thumbnail */}
-                <div className="h-24 w-36 shrink-0 overflow-hidden rounded-2xl bg-slate-100">
+              <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+                <div className="h-36 w-full shrink-0 overflow-hidden rounded-2xl bg-slate-100 sm:h-24 sm:w-36">
                   <img
                     src={img(b.busId)}
                     alt={b.operator}
@@ -138,7 +136,6 @@ export default function Trips() {
                   />
                 </div>
 
-                {/* Main Trip Info */}
                 <div className="flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span
@@ -156,12 +153,11 @@ export default function Trips() {
                   <p className="text-xl font-black text-slate-900 group-hover:text-royal">
                     {b.route.replace(' to ', ' → ')}
                   </p>
-                  <p className="text-base font-semibold text-slate-600">
+                  <p className="text-sm font-semibold text-slate-600 sm:text-base">
                     📅 {nice(b.date)} • 🕒 {b.time}
                   </p>
                 </div>
 
-                {/* Price & Expand Button */}
                 <div className="flex w-full items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:ml-auto sm:w-auto sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                   <p className="text-2xl font-black text-slate-900">₹{b.total}</p>
                   <button
@@ -177,7 +173,6 @@ export default function Trips() {
                 </div>
               </div>
 
-              {/* Expandable Details */}
               {isOpen && (
                 <div
                   className="mt-4 space-y-3 border-t border-dashed border-slate-200 pt-4"
@@ -236,7 +231,7 @@ export default function Trips() {
               disabled={tab !== 'Upcoming'}
               onClick={() =>
                 confirm(
-                  'Cancel this booking? Demo only, no refund is processed.'
+                  'Cancel this booking?'
                 ) && dispatch(cancel(cur.id))
               }
               className="flex flex-col items-center gap-2 rounded-2xl border border-slate-200/80 bg-white p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-50/40 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:border-slate-200/80 disabled:hover:bg-white"
@@ -248,7 +243,7 @@ export default function Trips() {
                 Cancel Booking
               </span>
               <span className="text-xs font-medium text-slate-500">
-                {tab === 'Upcoming' ? 'Demo cancellation' : 'Not available'}
+                {tab === 'Upcoming' ? 'Cancellation' : 'Not available'}
               </span>
             </button>
 

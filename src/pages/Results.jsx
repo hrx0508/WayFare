@@ -51,7 +51,7 @@ export default function Results() {
   const hasFilters = ops.length > 0 || types.length > 0 || time !== 0 || max < 1100
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12">
+    <div className="mx-auto max-w-6xl space-y-5 pb-12 sm:space-y-6">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm font-bold text-slate-500">
         <Link to="/" className="transition hover:text-royal">
@@ -62,13 +62,13 @@ export default function Results() {
       </nav>
 
       {/* Route Header & Sort Bar */}
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6">
         <div className="space-y-1.5">
-          <h1 className="text-3xl font-black tracking-tight text-slate-900">
+          <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             Buses from <span className="text-royal">{q.from}</span> to{' '}
             <span className="text-royal">{q.to}</span>
           </h1>
-          <div className="flex flex-wrap items-center gap-3 text-base font-medium text-slate-600">
+          <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-slate-600 sm:gap-3 sm:text-base">
             <span className="rounded-full bg-blue-50 px-3 py-0.5 text-sm font-extrabold text-royal">
               {list.length} {list.length === 1 ? 'bus' : 'buses'} found
             </span>
@@ -83,10 +83,10 @@ export default function Results() {
           </div>
         </div>
 
-        <label className="flex items-center gap-2.5 text-sm font-bold text-slate-700">
+        <label className="flex w-full items-center justify-between gap-2.5 text-sm font-bold text-slate-700 sm:w-auto sm:justify-start">
           <span>Sort by:</span>
           <select
-            className="rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2 text-base font-bold text-slate-900 outline-none transition focus:border-royal focus:bg-white focus:ring-4 focus:ring-blue-100"
+            className="flex-1 rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 outline-none transition focus:border-royal focus:bg-white focus:ring-4 focus:ring-blue-100 sm:flex-none sm:text-base"
             value={sort}
             onChange={e => setSort(e.target.value)}
           >
@@ -106,8 +106,8 @@ export default function Results() {
 
       {/* Main Content Grid */}
       <div className="grid items-start gap-6 md:grid-cols-[260px_1fr]">
-        {/* Sticky Filters Sidebar */}
-        <aside className="sticky top-20 space-y-5 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
+        {/* Filters Sidebar — sticky only on desktop */}
+        <aside className="space-y-5 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm md:sticky md:top-20">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h2 className="text-lg font-black text-slate-900">Filters</h2>
             <button
@@ -120,7 +120,6 @@ export default function Results() {
             </button>
           </div>
 
-          {/* Operator */}
           {route.length > 0 && (
             <div className="space-y-2.5">
               <p className="text-sm font-extrabold uppercase tracking-wider text-slate-500">
@@ -145,7 +144,6 @@ export default function Results() {
             </div>
           )}
 
-          {/* Bus Type */}
           <div className="space-y-2.5 border-t border-slate-100 pt-4">
             <p className="text-sm font-extrabold uppercase tracking-wider text-slate-500">
               Bus Type
@@ -175,7 +173,6 @@ export default function Results() {
             </div>
           </div>
 
-          {/* Departure Time */}
           <div className="space-y-2.5 border-t border-slate-100 pt-4">
             <p className="text-sm font-extrabold uppercase tracking-wider text-slate-500">
               Departure Time
@@ -204,7 +201,6 @@ export default function Results() {
             </div>
           </div>
 
-          {/* Price Slider */}
           <div className="space-y-3 border-t border-slate-100 pt-4">
             <div className="flex items-center justify-between">
               <p className="text-sm font-extrabold uppercase tracking-wider text-slate-500">
@@ -234,14 +230,14 @@ export default function Results() {
         {/* Results List */}
         <div className="space-y-4">
           {!list.length && (
-            <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-10">
               <div className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full bg-slate-100 text-3xl">
                 🚌
               </div>
-              <h3 className="text-2xl font-black text-slate-900">
+              <h3 className="text-xl font-black text-slate-900 sm:text-2xl">
                 No buses match your filters
               </h3>
-              <p className="mt-1.5 text-base font-medium text-slate-600">
+              <p className="mt-1.5 text-sm font-medium text-slate-600 sm:text-base">
                 Try resetting the filters or modifying your search date and route.
               </p>
               {hasFilters && (
@@ -269,10 +265,9 @@ export default function Results() {
             return (
               <article
                 key={b.id}
-                className="group grid items-center gap-5 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/40 hover:shadow-xl hover:shadow-slate-200/70 sm:grid-cols-[170px_1fr_1fr_auto]"
+                className="group grid items-center gap-4 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/40 hover:shadow-xl hover:shadow-slate-200/70 sm:grid-cols-[170px_1fr_1fr_auto] sm:gap-5"
               >
-                {/* Bus Thumbnail */}
-                <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-slate-100 sm:h-28">
+                <div className="relative h-40 w-full overflow-hidden rounded-2xl bg-slate-100 sm:h-28">
                   <img
                     src={img(b.id)}
                     alt={b.name}
@@ -283,7 +278,6 @@ export default function Results() {
                   </span>
                 </div>
 
-                {/* Operator & Amenities */}
                 <div className="space-y-1.5">
                   <h3 className="text-xl font-black text-slate-900 group-hover:text-royal">
                     {b.name}
@@ -310,7 +304,6 @@ export default function Results() {
                   )}
                 </div>
 
-                {/* Timing */}
                 <div className="space-y-1 sm:text-center">
                   <p className="text-lg font-black text-slate-900">
                     {t12(b.dep)}{' '}
@@ -322,7 +315,6 @@ export default function Results() {
                   </p>
                 </div>
 
-                {/* Price & CTA */}
                 <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0 sm:text-right">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
